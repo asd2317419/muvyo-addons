@@ -1,0 +1,282 @@
+{
+  "api": 1,
+  "id": "asd2317419.pt-qb",
+  "name": "PT 站点搜索",
+  "version": "0.11.4",
+  "author": "asd2317419",
+  "description": "搜索内置的 6 个 NexusPHP 站点（观众 / PTer / OurBits / TTG / 憨憨 / 春天）的种子，把 .torrent 下载描述交给 Muvyo：由 Muvyo 的 BT 下载器（qBittorrent / aria2）下载，完成后自动上传到目标网盘。站点 Cookie 可手填，也可从 CookieCloud 自动同步。",
+  "entry": "main.js",
+  "permissions": {
+    "domains": [
+      "audiences.me",
+      "*.audiences.me",
+      "pterclub.net",
+      "*.pterclub.net",
+      "ourbits.club",
+      "*.ourbits.club",
+      "totheglory.im",
+      "*.totheglory.im",
+      "hhanclub.net",
+      "*.hhanclub.net",
+      "springsunday.net",
+      "*.springsunday.net"
+    ],
+    "service": {
+      "label": "CookieCloud 地址",
+      "help": "自建 CookieCloud 的服务地址，例如 http://192.168.1.10:8088（只填到端口，不要带 /get）。不接 CookieCloud 可以不填。"
+    }
+  },
+  "config": [
+    {
+      "key": "site_audiences",
+      "label": "观众",
+      "type": "bool",
+      "default": "true",
+      "width": "half"
+    },
+    {
+      "key": "cookie_audiences",
+      "label": "Cookie",
+      "type": "secret",
+      "required": false,
+      "width": "half",
+      "placeholder": "留空 → 用 CookieCloud"
+    },
+    {
+      "key": "site_pterclub",
+      "label": "PTer",
+      "type": "bool",
+      "default": "true",
+      "width": "half"
+    },
+    {
+      "key": "cookie_pterclub",
+      "label": "Cookie",
+      "type": "secret",
+      "required": false,
+      "width": "half",
+      "placeholder": "留空 → 用 CookieCloud"
+    },
+    {
+      "key": "site_ourbits",
+      "label": "OurBits",
+      "type": "bool",
+      "default": "true",
+      "width": "half"
+    },
+    {
+      "key": "cookie_ourbits",
+      "label": "Cookie",
+      "type": "secret",
+      "required": false,
+      "width": "half",
+      "placeholder": "留空 → 用 CookieCloud"
+    },
+    {
+      "key": "site_totheglory",
+      "label": "TTG",
+      "type": "bool",
+      "default": "true",
+      "width": "half"
+    },
+    {
+      "key": "cookie_totheglory",
+      "label": "Cookie",
+      "type": "secret",
+      "required": false,
+      "width": "half",
+      "placeholder": "留空 → 用 CookieCloud"
+    },
+    {
+      "key": "site_hhanclub",
+      "label": "憨憨",
+      "type": "bool",
+      "default": "true",
+      "width": "half"
+    },
+    {
+      "key": "cookie_hhanclub",
+      "label": "Cookie",
+      "type": "secret",
+      "required": false,
+      "width": "half",
+      "placeholder": "留空 → 用 CookieCloud"
+    },
+    {
+      "key": "site_springsunday",
+      "label": "春天",
+      "type": "bool",
+      "default": "true",
+      "width": "half"
+    },
+    {
+      "key": "cookie_springsunday",
+      "label": "Cookie",
+      "type": "secret",
+      "required": false,
+      "width": "half",
+      "placeholder": "留空 → 用 CookieCloud"
+    },
+    {
+      "key": "cc_enable",
+      "label": "从 CookieCloud 同步 Cookie",
+      "type": "bool",
+      "default": "false",
+      "width": "full"
+    },
+    {
+      "key": "cc_uuid",
+      "label": "UUID",
+      "type": "secret",
+      "help": "CookieCloud 浏览器插件「服务器」页里显示的 UUID。",
+      "width": "half",
+      "placeholder": "CookieCloud 插件「服务器」页里的 UUID"
+    },
+    {
+      "key": "cc_password",
+      "label": "密码",
+      "type": "secret",
+      "help": "CookieCloud 的端到端加密密码；解密在插件沙箱里本地完成，不会发到除 CookieCloud 之外的任何地方。",
+      "width": "half",
+      "placeholder": "与 CookieCloud 插件里设置的一致"
+    },
+    {
+      "key": "search_area",
+      "label": "搜索范围",
+      "type": "select",
+      "default": "0",
+      "options": [
+        {
+          "value": "0",
+          "label": "仅标题"
+        },
+        {
+          "value": "1",
+          "label": "仅简介"
+        },
+        {
+          "value": "2",
+          "label": "标题和简介"
+        }
+      ],
+      "help": "对应站点的 search_area 参数。默认只搜标题，结果最准、最快。"
+    },
+    {
+      "key": "search_mode",
+      "label": "关键词匹配",
+      "type": "select",
+      "default": "0",
+      "options": [
+        {
+          "value": "0",
+          "label": "全部包含（与）"
+        },
+        {
+          "value": "1",
+          "label": "任一包含（或）"
+        }
+      ],
+      "help": "对应站点的 search_mode 参数。多关键词时选「全部包含」可显著减少无关结果。"
+    },
+    {
+      "key": "max_items",
+      "label": "返回条数上限",
+      "type": "number",
+      "min": 1,
+      "max": 50,
+      "step": 1,
+      "unit": "条",
+      "default": "20",
+      "help": "单次搜索最多返回多少条，实际还会受 Muvyo 传入的 limit 限制。条数越少越快。"
+    },
+    {
+      "key": "free_only",
+      "label": "只返回免费种子",
+      "type": "bool",
+      "default": "false",
+      "help": "开启后过滤掉非 Free 的种子，避免选中后才发现要消耗魔力/积分（本插件不做任何购买动作）。"
+    },
+    {
+      "key": "ua",
+      "label": "User-Agent",
+      "type": "text",
+      "width": "full",
+      "placeholder": "留空使用内置的 Chrome UA",
+      "help": "站点对异常 UA 可能拒绝访问。留空即使用内置的桌面版 Chrome UA；被 Cloudflare 拦时，要改成和你浏览器完全一致的 UA（cf_clearance 绑 UA）。"
+    },
+    {
+      "key": "debug",
+      "label": "输出调试日志",
+      "type": "bool",
+      "default": "false",
+      "width": "full",
+      "help": "开启后额外记录每次请求的查询参数、首条结果的下载描述（Cookie 打码）与首行 HTML 片段，并用同一套请求头自检一次种子下载。排查「搜不到」「下不动」时打开。"
+    }
+  ],
+  "settings": {
+    "description": "一行一个站点：左边开关决定搜不搜，右边可以单独填这个站的 Cookie（留空就用 CookieCloud）。",
+    "columns": 2,
+    "sections": [
+      {
+        "title": "站点与 Cookie",
+        "description": "左边开关＝搜不搜这个站，右边填该站自己的 Cookie（留空就用 CookieCloud 里对应域名的）。域名：观众 audiences.me、PTer pterclub.net、OurBits ourbits.club、TTG totheglory.im、憨憨 hhanclub.net、春天 springsunday.net。",
+        "fields": [
+          "site_audiences",
+          "cookie_audiences",
+          "site_pterclub",
+          "cookie_pterclub",
+          "site_ourbits",
+          "cookie_ourbits",
+          "site_totheglory",
+          "cookie_totheglory",
+          "site_hhanclub",
+          "cookie_hhanclub",
+          "site_springsunday",
+          "cookie_springsunday"
+        ],
+        "columns": 2
+      },
+      {
+        "title": "CookieCloud",
+        "description": "「从 CookieCloud 同步 Cookie」打开后，每次搜索前会先从 CookieCloud 拉取并解密各站点的 Cookie，过期不用再手动粘贴；同步失败会自动退回各站点那行手填的 Cookie。开关下面填 CookieCloud 的地址（顶部）、UUID 与密码，密码要与浏览器插件里设置的一致。",
+        "fields": [
+          "cc_enable",
+          "cc_uuid",
+          "cc_password"
+        ],
+        "columns": 2
+      },
+      {
+        "title": "搜索条件",
+        "fields": [
+          "search_area",
+          "search_mode",
+          "max_items",
+          "free_only"
+        ],
+        "columns": 2
+      },
+      {
+        "title": "高级",
+        "description": "一般不用改。站点有风控时把 UA 改成你浏览器的真实 UA，cf_clearance 才能对上。",
+        "fields": [
+          "ua",
+          "debug"
+        ],
+        "columns": 2
+      }
+    ]
+  },
+  "capabilities": {
+    "search": {
+      "link_types": [
+        "torrent",
+        "magnet"
+      ],
+      "supports_tmdb": false,
+      "resolve": false,
+      "resolve_cost": "none"
+    }
+  },
+  "release_notes": "站点与 Cookie 改为「一行一个站点」：左边站点开关、右边该站自己的 Cookie 框（留空走 CookieCloud），共 6 行、每行两项；开关与 Cookie 都不带说明文字，保持紧凑。"
+}

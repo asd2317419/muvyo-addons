@@ -1,0 +1,30 @@
+{
+ "version": 1,
+ "certificate": {
+  "certificate": {
+   "aud": "mediavault-addon-author",
+   "version": 1,
+   "serial": 18,
+   "author_id": "gh-81959665",
+   "author": "asd2317419",
+   "namespace": "asd2317419",
+   "public_key": "/qAvUTgPE4wS57VLeRjpi7NobyIbH/nyZcObHquJGII=",
+   "issued_at": 1792727608,
+   "expires_at": 1824263608,
+   "content_key": "hekkDsTrs6vge+jm3A+r22PC3EVG+K1ihB8KlSmkFxs=",
+   "content_key_version": 1,
+   "installation_key": "BD8l1DntWwfUNxDP1k7jwVAA1eNncnLleIRUzi/JKbc="
+  },
+  "signature": "i6ucq7kM9JI4xnCilzkkDVkbFNIbybPsUuqj6LW/nTx9d+x5UwyQnRQB0SCjo2lEotz5IfaStUdjrl9JFxZ7Dw=="
+ },
+ "payload": {
+  "plugin_id": "asd2317419.pt-qb",
+  "version": "0.11.4",
+  "files": {
+   "README.md": "c325b4ca7f7b14fa22401b2b2ec3086ea3c9b8d4fcd52a7d4f6b71c14c1a9406",
+   "encrypted.json": "f3bc928475c7fbdaf58c5ccbad1e733c88f01141e8601bc837bbe29f2eba0c3f",
+   "manifest.json": "0c2a35f01a6a7eabc75f4cc02f831b9594357ae96489d6f89589429eecebe8e3"
+  }
+ },
+ "signature": "rAmnnWFISfDtL0G1hlUY6iptuzC2hV1hdC8xpqbKOOIKsc/T1L74CrLngNLSZOxQ3uRD0eSXkQNr6mAHZUWBDw=="
+}

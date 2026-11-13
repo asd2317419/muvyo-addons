@@ -1,0 +1,16 @@
+{
+ "name": "asd2317419 的 Muvyo 插件",
+ "sequence": 35,
+ "plugins": [
+  {
+   "id": "asd2317419.pt-qb",
+   "name": "PT 站点搜索",
+   "version": "0.11.4",
+   "description": "搜索内置的 6 个 NexusPHP 站点（观众 / PTer / OurBits / TTG / 憨憨 / 春天）的种子，把 .torrent 下载描述交给 Muvyo：由 Muvyo 的 BT 下载器（qBittorrent / aria2）下载，完成后自动上传到目标网盘。站点 Cookie 可手填，也可从 CookieCloud 自动同步。",
+   "author": "asd2317419",
+   "path": "plugins/asd2317419.pt-qb",
+   "api": 1
+  }
+ ],
+ "public_key": "ZkQtBK9QYiq07IdF4/03ETIyov4Auw07WqHJU1IdsrM="
+}
