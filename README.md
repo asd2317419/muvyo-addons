@@ -1,6 +1,6 @@
 # PT 站点搜索（Muvyo 第三方插件）
 
-在 Muvyo 里搜索 **观众 / PTer / OurBits / TTG / 憨憨 / 春天** 这 6 个 NexusPHP 站点，按 Muvyo 的**种子文件**能力返回 `.torrent` 下载描述：**Muvyo 取回原始种子并交给已配置的 qBittorrent / aria2 下载，完成后自动上传到目标网盘**。
+在 Muvyo 里搜索 **观众 / PTer / OurBits / TTG / 憨憨 / ** 这 6 个 NexusPHP 站点，按 Muvyo 的**种子文件**能力返回 `.torrent` 下载描述：**Muvyo 取回原始种子并交给已配置的 qBittorrent / aria2 下载，完成后自动上传到目标网盘**。
 
 插件只做搜索与「给出种子地址 + 取种子用的请求头」，不连下载器、不写文件、不需要中转程序。
 
