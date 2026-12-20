@@ -1,6 +1,6 @@
 # PT 站点搜索（Muvyo 第三方插件）
 
-在 Muvyo 里搜索 **观众 / PTer / OurBits / TTG / 憨憨 / ** 这 6 个 NexusPHP 站点，按 Muvyo 的**种子文件**能力返回 `.torrent` 下载描述：**Muvyo 取回原始种子并交给已配置的 qBittorrent / aria2 下载，完成后自动上传到目标网盘**。
+在 Muvyo 里搜索 ** / **/ ** / ** / ** / ** 这 6 个 NexusPHP 站点，按 Muvyo 的**种子文件**能力返回 `.torrent` 下载描述：**Muvyo 取回原始种子并交给已配置的 qBittorrent / aria2 下载，完成后自动上传到目标网盘**。
 
 插件只做搜索与「给出种子地址 + 取种子用的请求头」，不连下载器、不写文件、不需要中转程序。
 
@@ -47,13 +47,7 @@ Muvyo ──> 用上面的地址与请求头取回 .torrent（≤4 MiB、v1/混�
 
 ## 每轮固定输出的诊断日志
 
-```
-[CookieCloud] 已同步 4 个域名、21 条 Cookie，覆盖 4/6 个站点；缺 ourbits.club、springsunday.net
-[站点] 共 6 个：观众(CookieCloud/6 条)、PTer(CookieCloud/5 条)、OurBits(无)…
-[站点] 观众：cookie=CookieCloud/6 条 → 12 条
-[站点] OurBits：cookie=无 → 失败：没有 ourbits.club 的 Cookie…
-[搜索] 「老虎出更」link_types=115/torrent → 观众 12 / PTer 5，合计 17 条（免费 3）；站点 成功 2 / 失败 1 / 跳过 0
-```
+
 
 ## 版本
 
